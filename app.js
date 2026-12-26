@@ -160,6 +160,21 @@ const jyotirlinga = [
   
 ];
 
+const himachalVideos = [
+  {
+    id: "Ty2fLQTOGhU",
+    title: "Sangla Mein -13°C Temperature! 🥶 | Water Pipeline Jam Gayi | First Time Live Snowfall ❄️"
+  },
+  {
+    id: "uLjsGkTlnXQ",
+    title: "My stupid decision? | No Room Available"
+  },
+  {
+    id: "BEGvvObXwHg",
+    title: "Delhi to Shimla by Bus & Toy Train 🚍🚂 | Dharampur to Shimla | Zuzu Hostel Stay | Himachal Trip"
+  }
+];
+
 function renderVideos() {
   const track = document.querySelector("#videoTrack");
   if (!track) return;
@@ -206,6 +221,33 @@ function renderJyotirlingaVideos() {
             <div class="video-meta">
               <h3>${escapeHtml(video.title)}</h3>
               <p>${escapeHtml(video.views)}</p>
+            </div>
+          </a>
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderHimachalVideos() {
+  const grid = document.querySelector("#himachalVideoGrid");
+  if (!grid) return;
+
+  grid.innerHTML = himachalVideos
+    .map((video) => {
+      const url = `https://www.youtube.com/watch?v=${video.id}`;
+      const thumbnail = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+
+      return `
+        <article class="video-card">
+          <a href="${url}" target="_blank" rel="noreferrer" aria-label="Watch ${escapeHtml(video.title)} on YouTube">
+            <div class="video-thumb">
+              <img src="${thumbnail}" alt="${escapeHtml(video.title)} thumbnail" loading="lazy">
+              <span class="play-badge" aria-hidden="true"><i data-lucide="play"></i></span>
+            </div>
+            <div class="video-meta">
+              <h3>${escapeHtml(video.title)}</h3>
+              <p>Watch on YouTube</p>
             </div>
           </a>
         </article>
@@ -289,6 +331,7 @@ function setupMenu() {
 window.addEventListener("DOMContentLoaded", () => {
   renderVideos();
   renderJyotirlingaVideos();
+  renderHimachalVideos();
   setupCarousel("#videoTrack", "#prevVideo", "#nextVideo");
   setupCarousel("#JyotirlingaVideoTrack", "#prevJyotirlingaVideo", "#nextJyotirlingaVideo");
   setupMenu();

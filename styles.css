@@ -497,6 +497,16 @@ a {
   scrollbar-color: var(--red) transparent;
 }
 
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.video-grid .video-card {
+  width: 100%;
+}
+
 .video-card {
   flex: 0 0 330px;
   overflow: hidden;
@@ -943,7 +953,8 @@ blockquote {
 
   .planning-grid,
   .qr-grid,
-  .temple-grid {
+  .temple-grid,
+  .video-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1038,7 +1049,8 @@ blockquote {
 
   .planning-grid,
   .qr-grid,
-  .temple-grid {
+  .temple-grid,
+  .video-grid {
     grid-template-columns: 1fr;
   }
 
